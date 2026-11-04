@@ -69,7 +69,20 @@ pipeline {
                 }
             }
         }
-
+		
+		stage('RemoveFiles') {
+            agent { label "${STAGE_AGENT}" }
+            when {
+                expression { BUILD_PROCESS_FLAG }
+            }
+            steps {
+                script {
+					echo "Remove Files..."
+                    gv.RemoveFiles(stageDir)
+                }
+            }
+        }
+		
         stage('TestUnit') {
             agent { label "${TEST_AGENT}" }
             when {
@@ -182,19 +195,6 @@ pipeline {
             }
         }
 		
-		stage('RemoveFiles') {
-            agent { label "${STAGE_AGENT}" }
-            when {
-                expression { BUILD_PROCESS_FLAG }
-            }
-            steps {
-                script {
-					echo "Remove Files..."
-                    gv.RemoveFiles(stageDir)
-                }
-            }
-        }
-
         stage('DeployContainer') {
             agent { label "${STAGE_AGENT}" }
             when {
