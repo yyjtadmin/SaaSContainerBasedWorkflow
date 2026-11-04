@@ -1,5 +1,4 @@
 libfbxsdk.so
-libgsoap.so
 cgmisdi.so 
 libonestep.so 
 vcheck.so
