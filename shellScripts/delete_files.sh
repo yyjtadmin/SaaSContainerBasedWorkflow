@@ -7,12 +7,14 @@ set -o nounset
 # Check arguments
 if [ $# -lt 2 ]; then
     echo "ERROR: Missing arguments"
-    echo "Usage: $0 <input_file> <stage_dir>"
+    echo "Usage: $0 <input_file> <dev_dir>"
     exit 1
 fi
 
 INPUT_FILE="$1"
-START_DIR="$2"
+SOURCE_PATH="$2"
+START_DIR=${SOURCE_PATH}/lnx64/Products/TranslatorWorker
+
 
 # Validate input file
 if [ ! -f "$INPUT_FILE" ]; then

@@ -78,7 +78,7 @@ pipeline {
             steps {
                 script {
 					echo "Remove Files..."
-                    gv.RemoveFiles(stageDir)
+                    gv.RemoveFiles(buildDir)
                 }
             }
         }
